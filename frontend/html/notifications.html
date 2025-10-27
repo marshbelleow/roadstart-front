@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications – RoadStart</title>
+  <link rel="stylesheet" href="../css/notifications.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <img src="../images/rslogo.png" alt="RoadStart Logo" />
+      </div>
+      <nav class="nav-links">
+        <a href="../html/home.html">Home</a>
+        <a href="../html/booking-step1.html">Book Now</a>
+        <a href="../html/pricing.html">Pricing</a>
+      </nav>
+      <div class="nav-right">
+        <a href="../html/notifications.html" class="active notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge" id="unreadCount">0</span>
+        </a>
+        <a href="../html/history.html">History</a>
+        <a href="../html/index.html" class="logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NOTIFICATIONS ===== -->
+  <section class="notifications">
+    <h2>Notifications</h2>
+    <p class="subtitle">Stay updated with your bookings and important announcements
+      <span id="unreadBadge" class="unread-badge">0 unread</span>
+    </p>
+
+    <div id="notificationList" class="notification-list"></div>
+    <div id="noNotifications" class="placeholder" style="display:none;">
+      <i class="fa-regular fa-bell-slash" style="font-size: 50px; color: #ffdb0d; margin-bottom: 10px;"></i>
+      <p>You have no notifications yet.</p>
+    </div>
+  </section>
+
+  <script src="../js/notifications.js"></script>
+</body>
+</html>

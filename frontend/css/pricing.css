@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* ===== Global Theme ===== */
+body {
+  background-color: #2a2a2a;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background-color: #1e1e1e;
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.logo img {
+  height: 45px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #f4c430;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-right a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-right a:hover {
+  color: #f4c430;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.notification i {
+  font-size: 1.2rem;
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: #f4c430;
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+/* ===== Main Section ===== */
+.pricing-section {
+  max-width: 1000px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.pricing-section h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #fefefe;
+}
+
+/* ===== Price Card ===== */
+.price-card {
+  background: #3a3a3a;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  margin-bottom: 40px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #fefefe;
+}
+
+.card-header p {
+  color: #bbb;
+  font-size: 0.9rem;
+}
+
+.rating {
+  text-align: right;
+}
+
+.rating span {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f4c430;
+}
+
+.rating i {
+  color: #f4c430;
+  margin-left: 5px;
+}
+
+/* ===== Table Styling ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #2f2f2f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+thead {
+  background: #222;
+}
+
+th {
+  text-align: left;
+  padding: 15px;
+  color: #f4c430;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+td {
+  padding: 15px;
+  border-top: 1px solid #444;
+}
+
+td strong {
+  color: #fff;
+}
+
+td span {
+  color: #bbb;
+  font-size: 0.85rem;
+}
+
+/* ===== Call-to-Action Section ===== */
+.cta-card {
+  background: #3a3a3a;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.cta-card h2 {
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.cta-card p {
+  color: #ccc;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.cta-card button {
+  background: #f4c430;
+  color: #000;
+  border: none;
+  padding: 12px 25px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta-card button:hover {
+  background: #ffd84d;
+}
+
+/* FOOTER */
+.footer {
+  background-color: #212121;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  align-items: center;
+  color: #ccc;
+}
+
+.footer-left img {
+  height: 30px;
+  margin-bottom: 10px;
+}
+
+.footer-contact h3 {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.footer-right {
+  text-align: right;
+  color: #fff;
+}

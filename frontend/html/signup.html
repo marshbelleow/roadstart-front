@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadStart | Signup</title>
+  <link rel="stylesheet" href="../css/signup.css" />
+</head>
+<body>
+  <div class="signup-page">
+    <div class="overlay"></div>
+    
+      <div class="signup-card">
+        <h2>SIGN UP</h2>
+
+        <form id="signupForm">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" placeholder="First name" required />
+
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" placeholder="Last name" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your Email" required />
+
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter your Password" required />
+            <img src="../images/Invisible.png" alt="Toggle Password" id="togglePassword" class="eye-icon">
+          </div>
+
+          <p class="error" id="error"></p>
+
+          <button type="submit" id="submitBtn">Sign up</button>
+
+          <div class="login-link">
+            Already have an account?
+            <a href="../html/index.html">Login here</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      togglePassword.src = type === 'text' ? '../images/Visible.png' : '../images/Invisible.png';
+    });
+
+
+    // Signup form submission
+    const form = document.getElementById("signupForm");
+    const errorMsg = document.getElementById("error");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.textContent = "Signing up...";
+      submitBtn.disabled = true;
+      errorMsg.textContent = "";
+
+      const firstname = document.getElementById("firstName").value.trim();
+      const lastname = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value.trim();
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/api/client", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            firstname,
+            lastname,
+            email,
+            password
+          }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          alert("Signup successful! Redirecting to login...");
+          window.location.href = "../html/index.html";
+        } else {
+          errorMsg.textContent =
+            data.message ||
+            (data.errors ? Object.values(data.errors).flat().join(" ") : "Signup failed. Please try again.");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        errorMsg.textContent = "Connection error. Please make sure Laravel is running.";
+      }
+
+      resetButton();
+    });
+
+    function resetButton() {
+      submitBtn.textContent = "Sign up";
+      submitBtn.disabled = false;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking History</title>
+  <link rel="stylesheet" href="../css/history.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <img src="../images/rslogo.png" alt="RoadStart Logo" />
+      </div>
+
+      <nav class="nav-links">
+        <a href="../html/home.html">Home</a>
+        <a href="../html/booking-step1.html">Book Now</a>
+        <a href="../html/pricing.html">Pricing</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="../html/notifications.html" class="notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </a>
+        <a href="../html/history.html" class="active">History</a>
+        <a href="../html/index.html" class="logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== BOOKING HISTORY ===== -->
+  <section class="booking-history">
+    <h2>Booking History</h2>
+    <p class="subtitle">View and manage all your driving lesson bookings</p>
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <i class="fa-solid fa-calendar-days"></i>
+        <div>
+          <h3 id="totalBookings">0</h3>
+          <p>Total Bookings</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-car"></i>
+        <div>
+          <h3 id="completedBookings">0</h3>
+          <p>Completed</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-clock"></i>
+        <div>
+          <h3 id="upcomingBookings">0</h3>
+          <p>Upcoming</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="bookingList" class="booking-list"></div>
+
+    <!-- Placeholder when no bookings exist -->
+    <div id="noBookings" class="placeholder" style="display: none;">
+      <i class="fa-regular fa-calendar-xmark" style="font-size: 50px; color: #ffdb0d; margin-bottom: 10px;"></i>
+      <p>You don’t have any bookings yet. Start booking your lessons now!</p>
+    </div>
+  </section>
+
+  <script src="../js/history.js"></script>
+</body>
+</html>
